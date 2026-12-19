@@ -1,0 +1,143 @@
+/* ===== GR Construction: banner + image animations ===== */
+
+/* --- Banner: slow Ken Burns zoom on each slide image --- */
+#minimal-bootstrap-carousel .carousel-inner > .item { isolation: isolate; overflow: hidden; }
+#minimal-bootstrap-carousel .slide-bg {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background-size: cover; background-position: center center; background-repeat: no-repeat;
+  z-index: -1; transform: scale(1); transform-origin: center center; will-change: transform;
+}
+#minimal-bootstrap-carousel .carousel-inner > .item.active .slide-bg {
+  animation: grKenBurns 9s ease-out forwards;
+}
+/* keeps the look same as before (this layer was hidden behind the image earlier) */
+#minimal-bootstrap-carousel .carousel-caption:before { display: none; }
+
+@keyframes grKenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.14); }
+}
+
+/* banner buttons: soft pulse */
+#minimal-bootstrap-carousel .item.active a.banner-btn:not(.borderd) {
+  animation-name: fadeInDown, grPulse; animation-duration: 1s, 2.4s;
+  animation-delay: 1.5s, 3s; animation-iteration-count: 1, infinite;
+}
+@keyframes grPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); }
+  50%      { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+
+/* --- Scroll reveal for images / cards --- */
+.gr-js .reveal:not(.in-view) { opacity: 0; }
+.gr-js .reveal.in-view { animation-duration: .9s; animation-timing-function: cubic-bezier(.2,.7,.2,1); animation-fill-mode: backwards; }
+.gr-js .reveal.from-bottom.in-view { animation-name: grFromBottom; }
+.gr-js .reveal.from-left.in-view   { animation-name: grFromLeft; }
+.gr-js .reveal.from-right.in-view  { animation-name: grFromRight; }
+.gr-js .reveal.zoom-in.in-view     { animation-name: grZoomIn; }
+
+@keyframes grFromBottom { from { opacity: 0; transform: translateY(50px); }  to { opacity: 1; transform: none; } }
+@keyframes grFromLeft   { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes grFromRight  { from { opacity: 0; transform: translateX(60px); }  to { opacity: 1; transform: none; } }
+@keyframes grZoomIn     { from { opacity: 0; transform: scale(.88); }        to { opacity: 1; transform: none; } }
+
+/* --- Image hover zoom --- */
+.gr-svc-row .service_box { overflow: hidden; }
+.gr-svc-row .service_box > img { transition: transform .7s ease; }
+.gr-svc-row .service_box:hover > img { transform: scale(1.12); }
+
+.folder-card .folder-thumb { overflow: hidden; }
+.folder-card .folder-thumb img { transition: transform .7s ease; }
+.folder-card:hover .folder-thumb img { transform: scale(1.1); }
+
+/* about image: gentle floating */
+.about-us-one .video-box .img-box img { animation: grFloat 5s ease-in-out infinite; }
+@keyframes grFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* --- Accessibility: respect reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  #minimal-bootstrap-carousel .slide-bg,
+  .about-us-one .video-box .img-box img,
+  .gr-js .reveal.in-view { animation: none !important; }
+  .gr-js .reveal:not(.in-view) { opacity: 1; }
+}
+
+/* ===== Inner pages: animated banner ===== */
+.inner-banner { position: relative; overflow: hidden; isolation: isolate; }
+.inner-banner .banner-bg {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1;
+  background-size: cover; background-position: center center; background-repeat: no-repeat;
+  transform-origin: center center; will-change: transform;
+  animation: grKenBurns 12s ease-out forwards;
+}
+.inner-banner h2 { animation: grFromLeft .9s .3s cubic-bezier(.2,.7,.2,1) backwards; }
+.inner-banner .breadcrumb { animation: grFromRight .9s .45s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* service detail + album image hover zoom */
+.single-blog-style-one .img-box { overflow: hidden; }
+.single-blog-style-one .img-box img { transition: transform .8s ease; }
+.single-blog-style-one .img-box:hover img { transform: scale(1.06); }
+.album-grid .album-item { overflow: hidden; }
+.album-grid .album-item img { transition: transform .6s ease; }
+.album-grid .album-item:hover img { transform: scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-banner .banner-bg, .inner-banner h2, .inner-banner .breadcrumb { animation: none !important; }
+}
+
+/* ===== Mobile / tablet responsive tweaks (desktop unchanged) ===== */
+img { max-width: 100%; }
+
+@media (max-width: 991px) {
+  #minimal-bootstrap-carousel.slide .content h2 { font-size: 48px; }
+  #minimal-bootstrap-carousel.slide .content p { width: 80%; }
+  .about-us-one .about-content { padding-left: 0; }
+  .about-us-one.video-box-wrapper .about-content { padding-right: 0; margin-bottom: 30px; }
+  .about-us-one.video-box-wrapper .video-box { float: none !important; display: block; }
+  .call-to-action-style-one .inner h3 { font-size: 34px; }
+}
+
+@media (max-width: 767px) {
+  /* keep side animations from pushing the page sideways */
+  .gr-js .reveal.from-left.in-view,
+  .gr-js .reveal.from-right.in-view { animation-name: grFromBottom; }
+
+  #minimal-bootstrap-carousel.slide .content p { width: 100%; font-size: 15px; line-height: 24px; }
+  #minimal-bootstrap-carousel.slide .content a.banner-btn { padding: 10px 22px; font-size: 14px; margin-top: 20px; }
+  #minimal-bootstrap-carousel .custom-navigation { left: 15px; }
+
+  .sec-title h2, .sec-title-two h2 { font-size: 28px; }
+  .sec-title h1 { font-size: 9vw; top: -10px; }
+  .about-us-one .about-content h3,
+  .about-us-one.video-box-wrapper .about-content h3 { font-size: 26px; }
+  .call-to-action-style-one .inner { padding: 60px 0; }
+  .call-to-action-style-one .inner h3 { font-size: 26px; }
+  .call-to-action-style-one .inner p { font-size: 15px; }
+  .single-blog-style-one .text-box h3 { font-size: 22px; }
+
+  .single-why-choose-us { margin-bottom: 30px; }
+  .single-why-choose-us .icon-box .inner { width: 70px; height: 70px; }
+  .single-why-choose-us .icon-box .inner i { font-size: 32px; line-height: 70px; }
+  .single-why-choose-us .text-box { padding-left: 18px; }
+  .single-why-choose-us .text-box h3 { font-size: 20px; }
+
+  .testimonial_five { margin: 0 5px 25px 45px; padding: 40px 18px 30px; }
+  .testimonial_five .t_thumb_five img { left: -55px; width: 80px; }
+  .testimonial_five .details_five { padding-left: 25px; }
+
+  form.get-a-qoute .btn-thm { display: block; width: 100%; margin: 0 0 12px 0 !important; }
+  .contact-box-gr { padding: 18px; }
+  .help-box { padding: 22px; }
+  .sidebar { margin-top: 30px; }
+  .site-footer .inner { padding: 60px 0; }
+  .site-footer .footer-widget { margin-bottom: 30px; }
+  .site-footer .footer-widget.contact-widget { padding-left: 0; }
+}
+
+@media (max-width: 480px) {
+  #minimal-bootstrap-carousel.slide .content h2 { font-size: 26px; }
+  .inner-banner h2 { font-size: 26px; }
+  .fact-box i { font-size: 32px; }
+  .fact-box p { font-size: 13px; letter-spacing: .5px; }
+  .header-navigation .navbar-brand img { height: 52px; }
+}
