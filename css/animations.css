@@ -141,3 +141,28 @@ img { max-width: 100%; }
   .fact-box p { font-size: 13px; letter-spacing: .5px; }
   .header-navigation .navbar-brand img { height: 52px; }
 }
+
+/* ===== Career page: mobile ===== */
+@media (max-width: 767px) {
+  #careerForm input {
+    height: 48px;
+    font-size: 16px;            /* stops auto-zoom on iPhone */
+    padding: 0 15px;
+    margin-bottom: 16px;
+  }
+  #careerForm input::placeholder { font-size: 13px; }
+  #careerForm .btn-thm {
+    display: block;
+    width: 100%;
+    margin: 6px 0 0 0 !important;
+    padding: 13px 20px;
+  }
+  #careerForm .gr-ok { font-size: 14px; line-height: 22px; text-align: center; }
+  .contact-page .sec-title-two { margin-bottom: 30px; }
+  .contact-page .sec-title-two p { font-size: 15px; line-height: 24px; }
+}
+
+@media (max-width: 480px) {
+  #careerForm input::placeholder { font-size: 12px; }
+  .contact-page .sec-title-two h2 { font-size: 24px; }
+}
